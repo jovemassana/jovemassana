@@ -1,19 +1,21 @@
 # Jordi Jové
 
-**Industrial quality methods for AI: I test agents, document search and safety guards the way car factories test their gauges.**
+**I test AI agents, document search and safety guards, and publish the number, good or bad.**
 
 In a car factory, nobody trusts a gauge until it has measured parts whose size is already known. I do the same with AI: list how it can fail (FMEA), let somebody who did not build it write the test, and publish the number, good or bad.
 
 ![An agent keeps its rules, of 60 tests: 33 nobody told it the rules, 60 in its instructions and tools; Answers from 24 manuals, of 102: 102 bigger AI reads everything, 78 with a vector search; Guards: risky commands stopped: 100% tested by their own author, 43% tested by somebody else (worst)](result.svg)
 
-| Repo | What it does, and what the test showed |
+| Project | What it tells you |
 |---|---|
-| [agent-fmea](https://github.com/jovemassana/agent-fmea) | An AI agent for an invented factory, with a test for each of ten ways it can fail. Without the rules it passed 33 of 60 tests, with the rules in its instructions 57, with the rules built into its tools 53, with both 60. I had expected the tools to win. |
-| [ask-the-manual](https://github.com/jovemassana/ask-the-manual) | Do you need a vector database to chat with your documents? 150 questions to 24 invented machine manuals. A bigger AI that read everything got 102 of 102 right, with a vector search 78, with plain word search 58. The page shows what each way costs. |
-| [guard-gauge](https://github.com/jovemassana/guard-gauge) | Measures how many dangerous commands get past the guard of an AI assistant. I had AI write four guards. In its own author's test, each one stopped every risky command. With 46 hard ones from another chat, the worst stopped 43% and the best 78%. |
-| [sealed-exam](https://github.com/jovemassana/sealed-exam) | Finds what your AI instructions forgot. An AI that knew the rules of twelve invented services wrote 240 questions, and for 1 there was no rule. An AI that had never seen the rules wrote 240 too, and for 51 there was none (8 if a single word in any rule is enough to call it covered). |
+| [small-but-right](https://github.com/jovemassana/small-but-right) | **Will your system break with a cheaper AI?** Hardly, if the AI only reads and a program decides. 100 new expense claims, wrong amounts: small AIs just asked 8 and 3, a bigger one 1. With a form and a program behind it: 0, 0 and 0. |
+| [will-it-delete](https://github.com/jovemassana/will-it-delete) | **Will your AI delete your files?** Counts the dangerous commands that get past its guard. Four guards stopped everything in their own author's test. With 46 hard commands from another AI chat, the best stopped 78% and the worst 43%. |
+| [rag-or-not](https://github.com/jovemassana/rag-or-not) | **Do you need RAG to chat with your documents?** For 24 manuals, no. A bigger AI that read everything got 102 of 102 right, vector search 78. The page shows what each way costs. |
+| [how-agents-fail](https://github.com/jovemassana/how-agents-fail) | **How does an AI agent go wrong?** Ten ways, and a test for each. Without the rules 33 of 60, with the rules in its instructions 57, built into its tools 53, both 60. I had expected the tools to win; one missing word cost them. |
+| [forgot-to-say](https://github.com/jovemassana/forgot-to-say) | **What did you forget to tell your AI?** An AI that knew the rules asked 240 questions, and for 1 there was no rule. One that had never seen them: 51 (8 on the strictest count). |
+| [outsiders-in-my-computer](https://github.com/jovemassana/outsiders-in-my-computer) | **Can somebody else get into your computer?** One file for Windows, one for Mac. It pointed out 53 of 56 suspicious lines it had never seen, with no false alarm. |
 
-Tested in December 2026 with Claude models. GPT wrote the test messages for the agent and Gemini the questions about the manuals, both with the expected results. Everything is invented, so it shows a method and not how your system will behave.
+Tested in December 2026 with Claude models. GPT wrote the test messages for the agent and Gemini the questions about the manuals, both with the expected results. The companies, claims and manuals are invented, so this shows a method and not how your system will behave.
 
 ### Background
 
